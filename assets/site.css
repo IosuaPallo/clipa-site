@@ -524,11 +524,27 @@ th { color: var(--text); font-weight: 600; }
 .app__tile {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: var(--r-m);
-  background: var(--brand); color: #fff;
-  font-size: 15px; font-weight: 600; letter-spacing: .02em;
+  color: #fff;
   border: 1.5px solid transparent;
   transition: box-shadow var(--m-fast) var(--e-standard);
 }
+.app__glyph { width: 26px; height: 26px; display: block; }
+/* The apps' own icons (T-0027). Brand colours are the one place raw colours
+   are right on this site: they belong to the brands, not to Clipa's palette,
+   and do not change with the theme. */
+.app__tile--instagram {
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.app__tile--tiktok { background: #000; }
+.app__tile--tiktok .app__glyph {
+  width: 24px; height: 24px;
+  filter: drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55);
+}
+.app__tile--youtube {
+  background: #fff; color: #f00; border-color: var(--outline);
+}
+.app__tile--youtube .app__glyph { width: 30px; height: 30px; }
 .app__name { font-size: 14px; color: var(--text-3); }
 .app input:checked ~ .app__tile { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 .app input:checked ~ .app__name { color: var(--text); font-weight: 600; }

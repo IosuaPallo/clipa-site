@@ -383,6 +383,25 @@ jobs:
           if [ $fail -eq 0 ]; then echo "no page renders an empty config value"; fi
           exit $fail
 
+      - name: Try it shows the apps' own icons
+        # T-0027: the tiles were letters ("ig", "tt", "yt"). Each of the three
+        # must carry its icon's SVG, in both languages.
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          fail = 0
+          for page in ("_site/index.html", "_site/ro/index.html"):
+              html = open(page, encoding="utf-8").read()
+              for app in ("instagram", "tiktok", "youtube"):
+                  m = re.search(r'class="app__tile app__tile--%s">\s*(.*?)</span>' % app, html, re.S)
+                  if not m or '<svg class="app__glyph"' not in m.group(1) or '<path' not in m.group(1):
+                      print("::error::%s: the %s tile has no icon" % (page, app)); fail = 1
+              if re.search(r'class="app__tile"[^>]*>\s*(ig|tt|yt)\s*<', html):
+                  print("::error::%s: a letter tile is back" % page); fail = 1
+          print("the three app icons are in both languages" if not fail else "")
+          sys.exit(fail)
+          PY
+
       - name: A published legal page must be complete
         run: |
           if [ ! -f privacy.md ] && [ ! -f terms.md ]; then
