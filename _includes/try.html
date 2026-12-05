@@ -13,16 +13,18 @@
         <p class="try__hint">{{ t.try.hint1 }}</p>
         <div class="try__apps">
           {%- comment -%}
-            Brand names and brand colours, so they are the same in every
-            language and stay out of the translation table.
+            Brand names, so they are the same in every language and stay out
+            of the translation table. Each tile shows the app's own icon
+            (_includes/app-icon.html); its colours are .app__tile--<key> in
+            site.css.
           {%- endcomment -%}
-          {% assign apps = "Instagram,ig,#C13584|TikTok,tt,#0E0E0E|YouTube,yt,#B02020" | split: "|" %}
+          {% assign apps = "Instagram,instagram|TikTok,tiktok|YouTube,youtube" | split: "|" %}
           {% for a in apps %}
             {% assign bits = a | split: "," %}
             <label class="app">
               <input type="radio" name="demo-app" value="{{ bits[0] }}"
                      {% if bits[0] == "YouTube" %}checked{% endif %}>
-              <span class="app__tile" style="--brand: {{ bits[2] }}">{{ bits[1] }}</span>
+              <span class="app__tile app__tile--{{ bits[1] }}">{% include app-icon.html name=bits[1] %}</span>
               <span class="app__name">{{ bits[0] }}</span>
             </label>
           {% endfor %}
